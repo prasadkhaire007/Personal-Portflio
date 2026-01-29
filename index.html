@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prasad Anil Khaire – AI & Data Science Engineer | Cloud & MLOps Enthusiast">
+  <meta name="keywords" content="AI Engineer, Data Scientist, Cloud Engineer, MLOps, AWS">
+  <meta name="author" content="Prasad Anil Khaire">
+  <title>Prasad Anil Khaire | AI & Cloud Engineer</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #0b0f1a;
+      --bg-card: #11162a;
+      --blue: #3b82f6;
+      --cyan: #22d3ee;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      background: rgba(11, 15, 26, 0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    nav .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    nav ul a:hover {
+      color: var(--cyan);
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      padding: 110px 8%;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .hero h2 {
+      margin: 12px 0;
+      font-size: 22px;
+      color: var(--cyan);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons a {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-right: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      box-shadow: 0 0 30px rgba(59,130,246,0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 45px rgba(34,211,238,0.7);
+    }
+
+    .btn-secondary {
+      border: 2px solid var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-secondary:hover {
+      background: var(--cyan);
+      color: #000;
+    }
+
+    .hero img {
+      width: 80%;
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(59,130,246,0.5);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 90px 8%;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section.dark {
+      background: var(--bg-card);
+    }
+
+    h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      margin-bottom: 30px;
+    }
+
+    /* ABOUT */
+    .about p {
+      max-width: 900px;
+      color: var(--text-muted);
+    }
+
+    .education {
+      margin-top: 30px;
+      padding: 25px;
+      border-left: 4px solid var(--cyan);
+      background: var(--bg-main);
+      border-radius: 12px;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--bg-main);
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(59,130,246,0.3);
+    }
+
+    /* EXPERIENCE */
+    .experience-card {
+      background: var(--bg-main);
+      padding: 25px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--cyan);
+    }
+
+    .experience-card ul {
+      margin-left: 18px;
+      margin-top: 10px;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: var(--bg-main);
+      padding: 25px;
+      border-radius: 14px;
+      border: 1px solid rgba(34,211,238,0.35);
+    }
+
+    /* CONTACT */
+    .contact a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-muted);
+      background: #050812;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-buttons a {
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">Prasad</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>Prasad Anil Khaire</h1>
+    <h2>AI & Data Science Engineer | Cloud & MLOps Enthusiast</h2>
+    <p>
+      Final-year Artificial Intelligence & Data Science student with hands-on
+      experience in Python, AI modeling, cloud-native infrastructure, and
+      end-to-end analytics. Focused on building intelligent, scalable solutions.
+    </p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-secondary">Contact Me</a>
+    </div>
+  </div>
+  <img src="profile.jpeg" alt="Prasad Anil Khaire">
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <h3>About Me</h3>
+  <p>
+    I specialize at the intersection of Artificial Intelligence and Cloud
+    Infrastructure. Passionate about MLOps, scalable systems, and deploying AI
+    solutions through robust cloud-native architectures.
+  </p>
+
+  <div class="education">
+    <h4>B.E. Artificial Intelligence & Data Science</h4>
+    <p>Sahyadri Valley College of Engineering & Technology, Pune</p>
+    <p>Class of 2026</p>
+    <p>Focus: Healthcare AI, Data-Driven Systems, Cloud Deployment</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="dark">
+  <h3>Skills & Expertise</h3>
+  <div class="skills-grid">
+    <div class="skill-card">Python</div>
+    <div class="skill-card">SQL</div>
+    <div class="skill-card">TensorFlow</div>
+    <div class="skill-card">Pandas & NumPy</div>
+    <div class="skill-card">Power BI</div>
+    <div class="skill-card">AWS (EC2, S3, RDS, IAM)</div>
+    <div class="skill-card">Linux</div>
+    <div class="skill-card">Git & GitHub</div>
+    <div class="skill-card">HTML & CSS</div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h3>Experience</h3>
+
+  <div class="experience-card">
+    <h4>Python Intern | IBM SkillsBuild</h4>
+    <ul>
+      <li>Developed modular Python applications using OOP</li>
+      <li>Automated data workflows with Pandas and NumPy</li>
+      <li>Enhanced data analysis efficiency</li>
+    </ul>
+  </div>
+
+  <div class="experience-card">
+    <h4>AWS Cloud Intern | Edunet Foundation</h4>
+    <ul>
+      <li>Designed scalable AWS infrastructure using EC2, S3, IAM</li>
+      <li>Implemented secure cloud configurations</li>
+      <li>Optimized cloud resources for web applications</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="dark">
+  <h3>Projects</h3>
+
+  <div class="projects-grid">
+    <div class="project-card">
+      <h4>Cloud-Native Application Deployment</h4>
+      <p>
+        Designed and deployed scalable AWS architecture with EC2, S3, RDS,
+        focusing on security, high availability, and DevOps best practices.
+      </p>
+    </div>
+
+    <div class="project-card">
+      <h4>Automated Data Analysis & Visualization Pipeline</h4>
+      <p>
+        Built an end-to-end pipeline using SQL, Python, and Power BI,
+        reducing data preparation time by over 40%.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h3>Contact</h3>
+  <p>Email: <a href="mailto:prasadkhaire2005@gmail.com">prasadkhaire2005@gmail.com</a></p>
+  <p>Phone: +91 8308567608</p>
+  <p>LinkedIn: <a href="https://linkedin.com/in/khaireprasad" target="_blank">linkedin.com/in/khaireprasad</a></p>
+  <p>GitHub: <a href="https://github.com/prasadkhaire007" target="_blank">github.com/prasadkhaire007</a></p>
+</section>
+
+<footer>
+  © 2026 Prasad Anil Khaire
+</footer>
+
+<script>
+  const sections = document.querySelectorAll("section");
+
+  window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if (top < window.innerHeight - 120) {
+        sec.classList.add("show");
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
